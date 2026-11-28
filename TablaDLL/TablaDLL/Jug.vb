@@ -20,4 +20,21 @@ Public Class Jug
         t = SqlHelper.ExecuteDataset(cad, CommandType.Text, sql).Tables(0)
         Return t
     End Function
+
+    Public Function GetTipoJugada() As DataTable
+        Dim sql As String
+        sql = "select * from Jugada order by id  "
+        Dim t As DataTable
+        t = SqlHelper.ExecuteDataset(cad, CommandType.Text, sql).Tables(0)
+        Return t
+    End Function
+
+    Public Function GetTiempo() As DataTable
+        Dim sql As String
+        sql = "select * from Tiempo  "
+        Dim t As DataTable
+        t = SqlHelper.ExecuteDataset(cad, CommandType.Text, sql).Tables(0)
+        Return t
+    End Function
+
 End Class

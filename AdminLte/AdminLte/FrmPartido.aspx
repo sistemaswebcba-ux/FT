@@ -131,6 +131,7 @@
                 </ItemTemplate>
                 <ItemStyle HorizontalAlign="Center" />
               </asp:TemplateField>
+                <asp:BoundField DataField="GolesRegistrados" HeaderText ="Registo gl" />
             </Columns>
           </asp:GridView>
         </div>

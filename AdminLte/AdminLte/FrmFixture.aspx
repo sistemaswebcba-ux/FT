@@ -17,7 +17,7 @@
     <div class="card-body p-0">
         <div class="table-responsive">
             <asp:GridView ID="Grilla" runat="server" AutoGenerateColumns ="false"
-                CssClass="table table-bordered table-hover table-striped mb-0 grilla-posiciones"
+                CssClass="table table-bordered table-hover table-striped mb-0 grilla-posiciones fixture-grid"
                 GridLines="None" >
               <Columns>
                  <asp:BoundField DataField="Local" HeaderText="Local" ItemStyle-HorizontalAlign="Left" ItemStyle-CssClass="text-start" HeaderStyle-HorizontalAlign="Left" HeaderStyle-CssClass="text-start" />

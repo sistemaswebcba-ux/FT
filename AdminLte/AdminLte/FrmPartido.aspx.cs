@@ -18,7 +18,7 @@ namespace AdminLte
       }
     }
 
-    private void CargarTorneo ()
+    private void CargarTorneo()
     {
       Torneo obj = new Torneo();
       DataTable trdo = obj.TorneoAll();
@@ -78,7 +78,7 @@ namespace AdminLte
       if (e.Row.RowType == DataControlRowType.DataRow ||
         e.Row.RowType == DataControlRowType.Header)
       {
-      //  e.Row.Cells[0].Visible = false;
+        //  e.Row.Cells[0].Visible = false;
         e.Row.Cells[1].Visible = false;
         e.Row.Cells[4].Visible = false;
         e.Row.Cells[10].Visible = false;
@@ -89,17 +89,17 @@ namespace AdminLte
     protected void btnGrabar_Click(object sender, EventArgs e)
     {
       int Graba = 0;
-      if (txtUsuario.Text =="pmz" && txtClave.Text =="332211")
+      if (txtUsuario.Text == "pmz" && txtClave.Text == "332211")
       {
         Graba = 1;
       }
 
-      if (Graba ==0)
+      if (Graba == 0)
       {
         lblMensaje.Text = "USUARIO INCORRECTO ";
         return;
       }
-      Partido partido = new Partido();    
+      Partido partido = new Partido();
       int Jugo = 0;
       foreach (GridViewRow row in Grilla.Rows)
       {
@@ -192,8 +192,8 @@ namespace AdminLte
           }
         }
         */
-        
-        if (Jugo ==0)
+
+        if (Jugo == 0)
         {
           partido.CargarResultado(
            idPartido,
@@ -217,9 +217,13 @@ namespace AdminLte
       }
     }
 
-        protected void btnGoles_Click(object sender, EventArgs e)
-        {
-            
-        }
+    protected void btnGoles_Click(object sender, EventArgs e)
+    {
+        Button btn = (Button)sender;
+        GridViewRow fila = (GridViewRow)btn.NamingContainer;
+        int IdPartaido = Convert.ToInt32(fila.Cells[0].Text);
+        string Url = "FrmCargaGl.aspx?IdPartido=" + IdPartaido.ToString();
+        Response.Redirect(Url);
     }
+  }
 }

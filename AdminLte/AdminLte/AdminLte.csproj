@@ -204,6 +204,7 @@
     <Content Include="eslint.config.js" />
     <Content Include="Estilo\Estilo2.css" />
     <Content Include="Estilo\EstiloGrilla.css" />
+    <Content Include="FrmCargaGl.aspx" />
     <Content Include="FrmEquipos.aspx" />
     <Content Include="FrmFechas.aspx" />
     <Content Include="FrmFechasaspx.aspx" />
@@ -519,6 +520,13 @@
     </Compile>
     <Compile Include="dist\forms\Prueba4.aspx.designer.cs">
       <DependentUpon>Prueba4.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FrmCargaGl.aspx.cs">
+      <DependentUpon>FrmCargaGl.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FrmCargaGl.aspx.designer.cs">
+      <DependentUpon>FrmCargaGl.aspx</DependentUpon>
     </Compile>
     <Compile Include="FrmEquipos.aspx.cs">
       <DependentUpon>FrmEquipos.aspx</DependentUpon>

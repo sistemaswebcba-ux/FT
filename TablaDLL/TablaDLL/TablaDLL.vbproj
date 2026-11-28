@@ -62,6 +62,7 @@
     <Compile Include="Diferencias.vb" />
     <Compile Include="Equipo.vb" />
     <Compile Include="Fixture.vb" />
+    <Compile Include="Goles.vb" />
     <Compile Include="Jug.vb" />
     <Compile Include="LabelPromedio.vb" />
     <Compile Include="Menu.vb" />

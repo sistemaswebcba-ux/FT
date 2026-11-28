@@ -10,8 +10,9 @@ Public Class Fixture
     End Sub
 
     Public Function FixtureGetbyFecha(ByVal idtorneo As Integer, ByVal fecha As Integer) As DataTable
-        sql = "select f.*,l.idequipo as idlocal,l.equipo as local,l.foto as fotol,v.idequipo as idvisitante,v.equipo as visitante,v.foto as fotov"
-
+        sql = "select f.*,l.idequipo as idlocal,l.equipo as local,l.foto as fotol,v.idequipo as idvisitante,v.equipo as visitante,v.foto as fotov ,"
+        sql = sql + " (select count (g.IdGol) from Goles g  "
+        sql = sql + " where g.IdPartido = f.IdPartido ) as GolesRegistrados "
         sql = sql + " from fixture f,equipo l,equipo v"
         sql = sql + " where f.idlocal = l.idequipo"
         sql = sql + " and f.idvisitante = v.idequipo"
@@ -189,4 +190,37 @@ Public Class Fixture
         ' End If
         Return fecha
     End Function
+
+    Public Function CantidadGoles(IdParitdo As Integer) As Integer
+
+        Dim Goles As Integer
+        Dim Sql As String
+        Sql = "select ( f.Gl + gv ) as goles  "
+        Sql = Sql + " from Fixture f "
+        Sql = Sql + " where f.IdPartido =" + IdParitdo.ToString()
+        Dim tb As DataTable
+        tb = SqlHelper.ExecuteDataset(cad, CommandType.Text, Sql).Tables(0)
+        If (tb.Rows.Count > 0) Then
+            Goles = Convert.ToInt32(tb.Rows(0)("goles"))
+        End If
+        Return Goles
+
+    End Function
+
+    Public Function GetFixturexPartido(IdPartido As Integer
+                                       ) As DataTable
+        sql = "select f.*,l.idequipo,l.equipo as local,l.foto,v.idequipo,v.equipo as visitante"
+        sql = sql + " ,l.foto as FotoL,v.foto as FotoV"
+        sql = sql + " from fixture f,equipo l,equipo v"
+        sql = sql + " where f.idlocal = l.idequipo"
+        sql = sql + " and f.idvisitante = v.idequipo"
+        sql = sql + " and IdPartido=" + IdPartido.ToString()
+
+        Dim t As DataTable
+        t = SqlHelper.ExecuteDataset(cad, CommandType.Text, sql).Tables(0)
+        Return t
+    End Function
+
+
+
 End Class
