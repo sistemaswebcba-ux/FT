@@ -26,4 +26,30 @@ Public Class Goles
         SqlHelper.ExecuteNonQuery(cad, CommandType.Text, sql)
     End Sub
 
+    Public Function GetResumenGolesxEquipo(IdEquipo As Integer, IdTorneo As Integer) As DataTable
+        Dim sql As String
+        sql = "select j.Jugada ,count(IdGol) as Cantidad "
+        sql = sql + " from goles g, jugada j , Fixture f "
+        sql = sql + " where g.IdJugada = j.Id "
+        sql = sql + " and f.IdPartido = g.IdPartido "
+        sql = sql + " and g.IdEquipo = " + IdEquipo.ToString()
+        sql = sql + " and  f.IdTorneo = " + IdTorneo.ToString()
+        sql = sql + " group by  j.Jugada "
+        Return SqlHelper.ExecuteDataset(cad, CommandType.Text, sql).Tables(0)
+    End Function
+
+
+    Public Function GetResumenGolesTiempoxEquipo(IdEquipo As Integer, IdTorneo As Integer) As DataTable
+        Dim sql As String
+        sql = ""
+        sql = sql + " select g.Tiempo ,count(IdGol) as Cantidad  "
+        sql = sql + " from goles g, jugada j , Fixture f "
+        sql = sql + " where g.IdJugada = j.Id "
+        sql = sql + " and f.IdPartido = g.IdPartido  "
+        sql = sql + " and g.IdEquipo = " + IdEquipo.ToString()
+        sql = sql + " and  f.IdTorneo = " + IdTorneo.ToString()
+        sql = sql + " group by  g.Tiempo "
+        Return SqlHelper.ExecuteDataset(cad, CommandType.Text, sql).Tables(0)
+    End Function
+
 End Class

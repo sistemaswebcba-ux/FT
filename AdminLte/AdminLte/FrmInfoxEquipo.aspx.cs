@@ -21,6 +21,7 @@ namespace AdminLte
           Cargar(IdTorneo, IdEquipo);
           CargarResumen(IdTorneo, IdEquipo);
           CargarPartidos(IdTorneo, IdEquipo);
+          CargarGoles(IdTorneo, IdEquipo);
       }
     }
 
@@ -226,5 +227,176 @@ namespace AdminLte
       GrillaPartidos.DataSource = trdo;
       GrillaPartidos.DataBind();
     }
+
+    private void CargarGoles(int IdTorneo, int IdEquipo)
+    {
+      int Total = 0, Goles = 0, Por = 0;
+      Goles obj = new Goles();
+      DataTable trdo = obj.GetResumenGolesxEquipo(IdEquipo, IdTorneo);
+      if (trdo.Rows.Count >0)
+      {
+        for (int i = 0; i < trdo.Rows.Count ; i++)
+        {
+          Total = Total + Convert.ToInt32(trdo.Rows[i]["Cantidad"]);
+        }
+        DataTable tbGoles = new DataTable();
+        tbGoles.Columns.Add("Jugada");
+        tbGoles.Columns.Add("Cantidad");
+        tbGoles.Columns.Add("Por");
+        for (int i = 0; i < trdo.Rows.Count; i++)
+        {
+          DataRow r = tbGoles.NewRow();
+          r[0] = trdo.Rows[i]["Jugada"].ToString();
+          Goles = Convert.ToInt32(trdo.Rows[i]["Cantidad"].ToString());
+          Por = Goles * 100 / Total;
+          r[1] = Goles;
+          r[2] = Por;
+          tbGoles.Rows.Add(r);
+        }
+        GrillaGoles.DataSource = tbGoles;
+        GrillaGoles.DataBind();
+        RegistrarGraficoGoles(tbGoles);
+        CargarGraficoGoles(IdTorneo, IdEquipo);
+      }
+
+    }
+
+    private void RegistrarGraficoGoles(DataTable goles)
+    {
+      var labels = goles.Rows.Cast<DataRow>()
+        .Select(r => r["Jugada"] == DBNull.Value ? string.Empty : r["Jugada"].ToString())
+        .ToList();
+      var cantidades = goles.Rows.Cast<DataRow>()
+        .Select(r => r["Cantidad"] == DBNull.Value ? 0 : Convert.ToInt32(r["Cantidad"]))
+        .ToList();
+
+      var serializer = new System.Web.Script.Serialization.JavaScriptSerializer();
+      string labelsJson = serializer.Serialize(labels).Replace("</", "<\\/");
+      string dataJson = serializer.Serialize(cantidades).Replace("</", "<\\/");
+
+      string script = $@"
+document.addEventListener('DOMContentLoaded', function () {{
+    var canvas = document.getElementById('graficoGoles');
+    if (!canvas || typeof Chart === 'undefined') {{
+        return;
+    }}
+
+    var graficoGoles = new Chart(canvas.getContext('2d'), {{
+        type: 'bar',
+        data: {{
+            labels: {labelsJson},
+            datasets: [{{
+                label: 'Cantidad',
+                data: {dataJson},
+                borderWidth: 1
+            }}]
+        }},
+        options: {{
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {{
+                y: {{
+                    beginAtZero: true,
+                    ticks: {{
+                        precision: 0
+                    }}
+                }}
+            }}
+        }}
+    }});
+
+    var tabGoles = document.getElementById('tab-Goles');
+    if (tabGoles) {{
+        tabGoles.addEventListener('shown.bs.tab', function () {{
+            graficoGoles.resize();
+        }});
+    }}
+}});";
+
+      ClientScript.RegisterStartupScript(GetType(), "graficoGoles", script, true);
+    }
+
+    private void CargarGraficoGoles (int IdTorneo, int IdEquipo)
+    {
+      int Goles = 0, Total = 0, Por = 0;
+      Goles obj = new Goles();
+      DataTable trdo = obj.GetResumenGolesTiempoxEquipo(IdEquipo, IdTorneo);
+      DataTable tbTiempo = new DataTable();
+      tbTiempo.Columns.Add("Tiempo");
+      tbTiempo.Columns.Add("Cantidad");
+      tbTiempo.Columns.Add("Por");
+      for (int i = 0; i < trdo.Rows.Count; i++)
+      {
+        Total = Total + Convert.ToInt32(trdo.Rows[i]["Cantidad"]);
+      }
+      for (int i = 0; i < trdo.Rows.Count; i++)
+      {
+        DataRow r = tbTiempo.NewRow();
+        r[0] = trdo.Rows[i]["Tiempo"].ToString();
+        Goles = Convert.ToInt32(trdo.Rows[i]["Cantidad"].ToString());
+        Por = Goles * 100 / Total;
+        r[1] = Goles;
+        r[2] = Por;
+        tbTiempo.Rows.Add(r);
+      }
+      RegistrarGraficoTiempo(tbTiempo);
+    }
+
+    private void RegistrarGraficoTiempo(DataTable tiempo)
+    {
+      var labels = tiempo.Rows.Cast<DataRow>()
+        .Select(r => r["Tiempo"] == DBNull.Value ? string.Empty : r["Tiempo"].ToString())
+        .ToList();
+      var porcentajes = tiempo.Rows.Cast<DataRow>()
+        .Select(r => r["Por"] == DBNull.Value ? 0 : Convert.ToInt32(r["Por"]))
+        .ToList();
+
+      var serializer = new System.Web.Script.Serialization.JavaScriptSerializer();
+      string labelsJson = serializer.Serialize(labels).Replace("</", "<\\/");
+      string dataJson = serializer.Serialize(porcentajes).Replace("</", "<\\/");
+
+      string script = $@"
+document.addEventListener('DOMContentLoaded', function () {{
+    var canvas = document.getElementById('graficoTiempo');
+    if (!canvas || typeof Chart === 'undefined') {{
+        return;
+    }}
+
+    var graficoTiempo = new Chart(canvas.getContext('2d'), {{
+        type: 'pie',
+        data: {{
+            labels: {labelsJson},
+            datasets: [{{
+                label: 'Porcentaje',
+                data: {dataJson},
+                borderWidth: 1
+            }}]
+        }},
+        options: {{
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {{
+                tooltip: {{
+                    callbacks: {{
+                        label: function(context) {{
+                            return context.label + ': ' + context.formattedValue + '%';
+                        }}
+                    }}
+                }}
+            }}
+        }}
+    }});
+
+    var tabGoles = document.getElementById('tab-Goles');
+    if (tabGoles) {{
+        tabGoles.addEventListener('shown.bs.tab', function () {{
+            graficoTiempo.resize();
+        }});
+    }}
+}});";
+
+      ClientScript.RegisterStartupScript(GetType(), "graficoTiempo", script, true);
+    }
+
   }
 }

@@ -22,6 +22,9 @@
           <li class="nav-item" role="presentation">
             <button class="nav-link" id="tab-visitante" data-bs-toggle="tab" data-bs-target="#content-visitante" type="button" role="tab" aria-controls="content-visitante" aria-selected="false">Partidos</button>
           </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-Goles" data-bs-toggle="tab" data-bs-target="#content-goles" type="button" role="tab" aria-controls="content-goles" aria-selected="false">Goles</button>
+          </li>
         </ul>
       </div>
       <div class="card-body">
@@ -88,16 +91,41 @@
           </div>
           <div class="tab-pane fade" id="content-visitante" role="tabpanel" aria-labelledby="tab-visitante" tabindex="0">
             <div class="table-responsive">
-            <asp:GridView ID="GrillaPartidos" runat="server" CssClass="table table-bordered table-hover table-striped mb-0 grilla-posiciones" AutoGenerateColumns="False">
-              <Columns>
-                <asp:BoundField DataField="fecha" HeaderText="Fecha" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center" />
-                <asp:BoundField DataField="Local" HeaderText="Local" ItemStyle-HorizontalAlign="Left" HeaderStyle-HorizontalAlign="Left" />
-                <asp:BoundField DataField="gl" HeaderText="gl" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center" />
-                <asp:BoundField DataField="gv" HeaderText="gv" />
-               <asp:BoundField DataField="visitante" HeaderText="Visitante" ItemStyle-HorizontalAlign="Left" HeaderStyle-HorizontalAlign="Left" />
+              <asp:GridView ID="GrillaPartidos" runat="server" CssClass="table table-bordered table-hover table-striped mb-0 grilla-posiciones" AutoGenerateColumns="False">
+                <Columns>
+                  <asp:BoundField DataField="fecha" HeaderText="Fecha" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center" />
+                  <asp:BoundField DataField="Local" HeaderText="Local" ItemStyle-HorizontalAlign="Left" HeaderStyle-HorizontalAlign="Left" />
+                  <asp:BoundField DataField="gl" HeaderText="gl" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center" />
+                  <asp:BoundField DataField="gv" HeaderText="gv" />
+                  <asp:BoundField DataField="visitante" HeaderText="Visitante" ItemStyle-HorizontalAlign="Left" HeaderStyle-HorizontalAlign="Left" />
                   <asp:BoundField DataField="fechapartido" HeaderText="Fecha" />
-              </Columns>
-            </asp:GridView>
+                </Columns>
+              </asp:GridView>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="content-goles" role="tabpanel" aria-labelledby="tab-Goles" tabindex="0">
+            <div class="table-responsive">
+              <asp:GridView ID="GrillaGoles" runat="server" CssClass="table table-bordered table-hover table-striped mb-0 grilla-posiciones" AutoGenerateColumns="False" GridLines="None">
+                <Columns>
+                  <asp:BoundField DataField="Jugada" HeaderText="Jugada" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center" />
+                  <asp:BoundField DataField="Cantidad" HeaderText="Total" ItemStyle-HorizontalAlign="Left" HeaderStyle-HorizontalAlign="Left" />
+                  <asp:BoundField DataField="Por" HeaderText="%" ItemStyle-HorizontalAlign="Left" HeaderStyle-HorizontalAlign="Left" />
+                </Columns>
+              </asp:GridView>
+            </div>
+            <div class="d-flex flex-wrap gap-3">
+              <div class="flex-grow-1" style="min-width: 300px;">
+                <h5 class="mt-3 text-center">Goles por jugada</h5>
+                <div class="mt-3" style="position: relative; height: 320px;">
+                  <canvas id="graficoGoles" aria-label="Gráfico de barras de goles por jugada"></canvas>
+                </div>
+              </div>
+              <div class="flex-grow-1" style="min-width: 300px;">
+                <h5 class="mt-3 text-center">Goles por tiempo</h5>
+                <div class="mt-3" style="position: relative; height: 320px;">
+                  <canvas id="graficoTiempo" aria-label="Gráfico circular de goles por tiempo"></canvas>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -108,4 +136,5 @@
 <asp:Content ID="Content4" ContentPlaceHolderID="FooterContent" runat="server">
 </asp:Content>
 <asp:Content ID="Content5" ContentPlaceHolderID="BottomScripts" runat="server">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </asp:Content>
