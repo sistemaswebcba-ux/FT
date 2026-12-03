@@ -108,7 +108,10 @@
               <asp:GridView ID="GrillaGoles" runat="server" CssClass="table table-bordered table-hover table-striped mb-0 grilla-posiciones" AutoGenerateColumns="False" GridLines="None">
                 <Columns>
                   <asp:BoundField DataField="Jugada" HeaderText="Jugada" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center" />
-                  <asp:BoundField DataField="Cantidad" HeaderText="Total" ItemStyle-HorizontalAlign="Left" HeaderStyle-HorizontalAlign="Left" />
+                  <asp:BoundField DataField="Cantidad" HeaderText="Total">
+                    <ItemStyle HorizontalAlign="Center" CssClass="text-center" />
+                    <HeaderStyle HorizontalAlign="Center" CssClass="text-center" />
+                  </asp:BoundField>
                   <asp:BoundField DataField="Por" HeaderText="%" ItemStyle-HorizontalAlign="Left" HeaderStyle-HorizontalAlign="Left" />
                 </Columns>
               </asp:GridView>

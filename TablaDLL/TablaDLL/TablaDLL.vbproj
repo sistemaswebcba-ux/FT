@@ -69,6 +69,7 @@
     <Compile Include="MenuPrincipal.vb" />
     <Compile Include="Noticia.vb" />
     <Compile Include="Partido.vb" />
+    <Compile Include="Promedio.vb" />
     <Compile Include="Promociones.vb" />
     <Compile Include="Racha.vb" />
     <Compile Include="Rendimiento.vb" />

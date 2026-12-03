@@ -16,7 +16,7 @@ namespace AdminLte
 
       string Url = "FrmFixture.aspx?IdTorneo=2";
       Response.Redirect(Url);
-      //Response.Redirect("Inicio.aspx?Id=2");
+      //Response.Redirect("FrmCargarPromedio.aspx");
     }
   }
 }
