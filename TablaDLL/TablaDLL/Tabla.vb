@@ -1375,7 +1375,7 @@ Public Class Tabla
         tbLocal = obj.GetResumenxEquipoLocal(IdEquipo, IdTorneo)
         Dim tb As New DataTable
         tb.Columns.Add("RESULTADO")
-        tb.Columns.Add("FRECUENCIA")
+        tb.Columns.Add("FRECUENCIA", GetType(Integer))
         tb.Columns.Add("VEP")
         tb.Columns.Add("POR")
         Dim vep As String = ""
@@ -1393,7 +1393,7 @@ Public Class Tabla
             gc = Convert.ToInt32(tbLocal.Rows(i)("gv").ToString())
             dif = gf - gc
             r(0) = tbLocal.Rows(i)("gl").ToString() + "-" + tbLocal.Rows(i)("gv").ToString()
-            r(1) = tbLocal.Rows(i)("can").ToString()
+            r(1) = Convert.ToInt32(tbLocal.Rows(i)("can").ToString())
             can = Convert.ToInt32(tbLocal.Rows(i)("can").ToString())
             If dif = 0 Then
                 vep = "Empate"
@@ -1425,7 +1425,7 @@ Public Class Tabla
 
         Dim tb2 As New DataTable
         tb2.Columns.Add("RESULTADO")
-        tb2.Columns.Add("FRECUENCIA")
+        tb2.Columns.Add("FRECUENCIA", GetType(Integer))
         tb2.Columns.Add("VEP")
         tb2.Columns.Add("POR")
         totalPartidos = 0
@@ -1439,7 +1439,7 @@ Public Class Tabla
             GC = Convert.ToInt32(tbVisitantes.Rows(i)("gv").ToString())
             dif = gf - GC
             r(0) = tbVisitantes.Rows(i)("gl").ToString() + "-" + tbVisitantes.Rows(i)("gv").ToString()
-            r(1) = tbVisitantes.Rows(i)("can").ToString()
+            r(1) = Convert.ToInt32(tbVisitantes.Rows(i)("can").ToString())
             If dif = 0 Then
                 vep = "Empate"
             End If
@@ -1468,7 +1468,7 @@ Public Class Tabla
         dif = 0
         Dim tbresumen As New DataTable
         tbresumen.Columns.Add("RESULTADO")
-        tbresumen.Columns.Add("FRECUENCIA")
+        tbresumen.Columns.Add("FRECUENCIA", GetType(Integer))
         tbresumen.Columns.Add("VEP")
         tbresumen.Columns.Add("POR")
         For i = 0 To tbLocal.Rows.Count - 1
@@ -1484,7 +1484,7 @@ Public Class Tabla
                     Dim r As DataRow
                     r = tbresumen.NewRow
                     r(0) = (gl.ToString() + " - " + gv.ToString()).ToString()
-                    r(1) = (can + can2).ToString()
+                    r(1) = can + can2
                     dif = gl - gv
                     If dif = 0 Then
                         vep = "Empate"
@@ -1504,7 +1504,7 @@ Public Class Tabla
                 Dim r As DataRow
                 r = tbresumen.NewRow
                 r(0) = (gl.ToString() + " - " + gv.ToString()).ToString()
-                r(1) = (can).ToString()
+                r(1) = can
                 dif = gl - gv
                 If dif = 0 Then
                     vep = "Empate"
@@ -1537,7 +1537,7 @@ Public Class Tabla
                 Dim r As DataRow
                 r = tbresumen.NewRow
                 r(0) = (gl2.ToString() + " - " + gv2.ToString()).ToString()
-                r(1) = (can2).ToString()
+                r(1) = can2
                 dif = gl2 - gv2
                 If dif = 0 Then
                     vep = "Empate"
@@ -1569,6 +1569,7 @@ Public Class Tabla
         dv.Sort = "FRECUENCIA desc"
         Return dv
     End Function
+
 
 
 End Class

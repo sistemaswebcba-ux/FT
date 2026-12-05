@@ -28,7 +28,7 @@
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                     Primera Division
-                                </a>
+                                </a> 
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" href="FrmTabla.aspx?Id=2&t=a">Tabla Anual</a></li>
                                     <li><a class="dropdown-item" href="FrmTabla.aspx?Id=2&t=l">Tabla Locales</a></li>
@@ -37,6 +37,7 @@
                                     <li><a class="dropdown-item" href="FrmSubTorneo.aspx?Id=2">Sub Torneo</a></li>
                                     <li><a class="dropdown-item" href="FrmEquipos.aspx?Id=2&Temp=2026">Equipos</a></li>
                                     <li><a class="dropdown-item" href="FrmFixture.aspx?IdTorneo=2">Fixture</a></li>
+                                   <li><a class="dropdown-item" href="FrmResumen.aspx?IdTorneo=2">Resumen</a></li>
                                 </ul>
                             </li>
                             <li class="nav-item dropdown">

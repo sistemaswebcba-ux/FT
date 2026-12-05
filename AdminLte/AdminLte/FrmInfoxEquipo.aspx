@@ -36,7 +36,7 @@
                 GridLines="None"
                 AutoGenerateColumns="False">
                 <Columns>
-                  <asp:BoundField DataField="condicion" HeaderText="Condición">
+                  <asp:BoundField DataField="condicion" HeaderText="Condicion">
                     <HeaderStyle HorizontalAlign="Left" CssClass="text-start" />
                     <ItemStyle HorizontalAlign="Left" CssClass="text-start" />
                   </asp:BoundField>

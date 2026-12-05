@@ -56,7 +56,10 @@ Public Class Resumen
         sql = sql + " from fixture "
         sql = sql + " where IdTorneo =" + IdTorneo.ToString()
         sql = sql + " and jugo =1"
-        sql = sql + " and IdLocal =" + IdEquipo.ToString()
+        If (IdEquipo <> 0) Then
+            sql = sql + " and IdLocal =" + IdEquipo.ToString()
+        End If
+
         sql = sql + " group by gl,gv"
         sql = sql + " order by can desc"
 
@@ -74,7 +77,10 @@ Public Class Resumen
         sql = sql + " from fixture "
         sql = sql + " where IdTorneo =" + IdTorneo.ToString()
         sql = sql + " and jugo =1"
-        sql = sql + " and IdVisitante =" + IdEquipo.ToString()
+        If (IdEquipo <> 0) Then
+            sql = sql + " and IdVisitante =" + IdEquipo.ToString()
+        End If
+
         sql = sql + " group by gl,gv"
         sql = sql + " order by can desc"
         Dim resul As DataTable

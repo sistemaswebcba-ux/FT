@@ -32,7 +32,9 @@ Public Class Goles
         sql = sql + " from goles g, jugada j , Fixture f "
         sql = sql + " where g.IdJugada = j.Id "
         sql = sql + " and f.IdPartido = g.IdPartido "
-        sql = sql + " and g.IdEquipo = " + IdEquipo.ToString()
+        If (IdEquipo <> 0) Then
+            sql = sql + " and g.IdEquipo = " + IdEquipo.ToString()
+        End If
         sql = sql + " and  f.IdTorneo = " + IdTorneo.ToString()
         sql = sql + " group by  j.Jugada "
         Return SqlHelper.ExecuteDataset(cad, CommandType.Text, sql).Tables(0)
@@ -46,7 +48,9 @@ Public Class Goles
         sql = sql + " from goles g, jugada j , Fixture f "
         sql = sql + " where g.IdJugada = j.Id "
         sql = sql + " and f.IdPartido = g.IdPartido  "
-        sql = sql + " and g.IdEquipo = " + IdEquipo.ToString()
+        If (IdEquipo <> 0) Then
+            sql = sql + " and g.IdEquipo = " + IdEquipo.ToString()
+        End If
         sql = sql + " and  f.IdTorneo = " + IdTorneo.ToString()
         sql = sql + " group by  g.Tiempo "
         Return SqlHelper.ExecuteDataset(cad, CommandType.Text, sql).Tables(0)
