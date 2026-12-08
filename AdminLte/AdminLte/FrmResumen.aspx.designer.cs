@@ -33,6 +33,15 @@ namespace AdminLte
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl TabGoles;
 
         /// <summary>
+        /// Control TabPartidos.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl TabPartidos;
+
+        /// <summary>
         /// Control GrillaGeneral.
         /// </summary>
         /// <remarks>
@@ -58,5 +67,23 @@ namespace AdminLte
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView GrillaGoles;
+
+        /// <summary>
+        /// Control ContentPartidos.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl ContentPartidos;
+
+        /// <summary>
+        /// Control GrillaPartidos.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.GridView GrillaPartidos;
     }
 }

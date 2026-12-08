@@ -221,6 +221,23 @@ Public Class Fixture
         Return t
     End Function
 
+    Public Function GetFixturexGoles(IdTorneo As Integer, Gl As Integer, Gv As Integer
+                                     ) As DataTable
+        sql = "select f.fecha,l.equipo as local,v.equipo as visitante "
+        sql = sql + " ,f.gl,f.gv,f.FechaPartido "
+        sql = sql + " from fixture f,equipo l,equipo v"
+        sql = sql + " where f.idlocal = l.idequipo"
+        sql = sql + " and f.idvisitante = v.idequipo"
+        sql = sql + " and IdTorneo=" + IdTorneo.ToString()
+        sql = sql + " and f.Gl=" + Gl.ToString()
+        sql = sql + " and f.Gv=" + Gv.ToString()
+        sql = sql + " order by f.Fecha asc "
+
+        Dim t As DataTable
+        t = SqlHelper.ExecuteDataset(cad, CommandType.Text, sql).Tables(0)
+        Return t
+    End Function
+
 
 
 End Class

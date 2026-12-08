@@ -13,13 +13,13 @@ namespace AdminLte
   {
     protected void Page_Load(object sender, EventArgs e)
     {
-        if (!IsPostBack)
-        {
-           int IdTorneo = Convert.ToInt32(Request.QueryString["IdTorneo"]);
-           CargarNombreTorneo(IdTorneo);
-           CargarGrilla(IdTorneo);
-           CargarGoles(IdTorneo);
-        }
+      if (!IsPostBack)
+      {
+        int IdTorneo = Convert.ToInt32(Request.QueryString["IdTorneo"]);
+        CargarNombreTorneo(IdTorneo);
+        CargarGrilla(IdTorneo);
+        CargarGoles(IdTorneo);
+      }
     }
 
     private void CargarNombreTorneo(Int32 Id)
@@ -260,6 +260,32 @@ document.addEventListener('DOMContentLoaded', function () {{
 }})";
 
       ClientScript.RegisterStartupScript(GetType(), "graficoTiempo", script, true);
+    }
+
+    protected void btnAbrir_Click(object sender, EventArgs e)
+    {
+      Button btnAbrir = (Button)sender;
+      GridViewRow fila = (GridViewRow)btnAbrir.NamingContainer;
+      string Rdo = fila.Cells[2].Text;
+      string[] Vec = Rdo.Split('-');
+      int Gl = 0, Gv = 0;
+      Gl = Convert.ToInt16(Vec[0]);
+      Gv = Convert.ToInt16(Vec[1]);
+      Fixture fix = new Fixture();
+      int IdTorneo = Convert.ToInt32(Request.QueryString["IdTorneo"]);
+      DataTable trdo = fix.GetFixturexGoles(IdTorneo, Gl, Gv);
+      GrillaPartidos.DataSource = trdo;
+      GrillaPartidos.DataBind();
+      TabPartidos.Visible = true;
+      ContentPartidos.Visible = true;
+      ClientScript.RegisterStartupScript(GetType(), "mostrarTabPartidos", @"
+document.addEventListener('DOMContentLoaded', function () {
+    var tabPartidos = document.getElementById('tab-partidos');
+    if (tabPartidos && typeof bootstrap !== 'undefined') {
+        bootstrap.Tab.getOrCreateInstance(tabPartidos).show();
+    }
+});", true);
+
     }
   }
 }
