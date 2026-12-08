@@ -1,6 +1,13 @@
 <%@ Page Title="" Language="C#" MasterPageFile="~/dist/forms/Master2.master" AutoEventWireup="true" CodeBehind="FrmResumen.aspx.cs" Inherits="AdminLte.FrmResumen" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+  <style>
+    /* Respetar el texto tal cual se escribe en las columnas de esta grilla */
+    #GrillaGeneral thead th,
+    #GrillaGeneral tr:first-child th {
+      text-transform: none;
+    }
+  </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="HeaderContent" runat="server">
 </asp:Content>
@@ -25,37 +32,17 @@
             <div class="d-flex flex-wrap gap-3">
               <div class="table-responsive flex-grow-1">
                 <h5 class="mt-0 mb-2 text-center">General</h5>
-                <asp:GridView ID="GrillaGeneral" runat="server" CssClass="table table-bordered table-hover table-striped mb-0 grilla-posiciones" AutoGenerateColumns="False">
+                <asp:GridView ID="GrillaGeneral" runat="server" ClientIDMode="Static" CssClass="table table-bordered table-hover table-striped mb-0 grilla-posiciones" AutoGenerateColumns="False">
                   <Columns>
-                    <asp:BoundField DataField="RESULTADO" HeaderText="RESULTADO" />
-                    <asp:BoundField DataField="FRECUENCIA" HeaderText="FRECUENCIA" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center" />
-                    <asp:BoundField DataField="VEP" HeaderText="VEP" />
+                      <asp:BoundField DataField="ORDEN" HeaderText="" />
+                    <asp:BoundField DataField="RESULTADO" HeaderText="Resultado" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center" ItemStyle-CssClass="text-center" HeaderStyle-CssClass="text-center" />
+                    <asp:BoundField DataField="FRECUENCIA" HeaderText="Frecuencia" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center" />
+                    <asp:BoundField DataField="VEP" HeaderText="Condicion" />
                     <asp:BoundField DataField="%" HeaderText="%" />
                   </Columns>
                 </asp:GridView>
               </div>
-              <div class="table-responsive flex-grow-1">
-                <h5 class="mt-0 mb-2 text-center">Local</h5>
-                <asp:GridView ID="GrillaLocal" runat="server" CssClass="table table-bordered table-hover table-striped mb-0 grilla-posiciones" AutoGenerateColumns="False">
-                  <Columns>
-                    <asp:BoundField DataField="RESULTADO" HeaderText="RESULTADO" />
-                    <asp:BoundField DataField="FRECUENCIA" HeaderText="FRECUENCIA" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center" />
-                    <asp:BoundField DataField="VEP" HeaderText="VEP" />
-                    <asp:BoundField DataField="%" HeaderText="%" />
-                  </Columns>
-                </asp:GridView>
-              </div>
-              <div class="table-responsive flex-grow-1">
-                <h5 class="mt-0 mb-2 text-center">Visitante</h5>
-                <asp:GridView ID="GrillaVisitante" runat="server" CssClass="table table-bordered table-hover table-striped mb-0 grilla-posiciones" AutoGenerateColumns="False">
-                  <Columns>
-                    <asp:BoundField DataField="RESULTADO" HeaderText="RESULTADO" />
-                    <asp:BoundField DataField="FRECUENCIA" HeaderText="FRECUENCIA" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center" />
-                    <asp:BoundField DataField="VEP" HeaderText="VEP" />
-                    <asp:BoundField DataField="%" HeaderText="%" />
-                  </Columns>
-                </asp:GridView>
-              </div>
+             
             </div>
           </div>
           <div class="tab-pane fade" runat="server" id="ContentGoles" ClientIDMode="Static" role="tabpanel" aria-labelledby="tab-goles" tabindex="0">

@@ -165,7 +165,7 @@ Public Class Fixture
                 
         Dim dv As DataView
         dv = t.DefaultView
-        dv.Sort = "fecha desc"
+        dv.Sort = "fecha asc"
         Return dv
     End Function
 

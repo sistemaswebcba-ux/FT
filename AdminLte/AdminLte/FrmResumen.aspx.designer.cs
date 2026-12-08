@@ -42,24 +42,6 @@ namespace AdminLte
         protected global::System.Web.UI.WebControls.GridView GrillaGeneral;
 
         /// <summary>
-        /// Control GrillaLocal.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView GrillaLocal;
-
-        /// <summary>
-        /// Control GrillaVisitante.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView GrillaVisitante;
-
-        /// <summary>
         /// Control ContentGoles.
         /// </summary>
         /// <remarks>

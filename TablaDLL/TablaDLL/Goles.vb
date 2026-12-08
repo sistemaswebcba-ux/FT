@@ -13,14 +13,15 @@ Public Class Goles
         SqlHelper.ExecuteNonQuery(cad, CommandType.Text, sql)
     End Sub
 
-    Public Sub Insertar(IdPartido As Integer, IdEquipo As Integer, IdJugada As Integer, Tiempo As Integer
+    Public Sub Insertar(IdPartido As Integer, IdEquipo As Integer, IdJugada As Integer, Tiempo As Integer, IdRival As Integer
                         )
         Dim sql As String
-        sql = "insert into Goles(IdPartido,IdEquipo,IdJugada,Tiempo) "
+        sql = "insert into Goles(IdPartido,IdEquipo,IdJugada,Tiempo,IdRival) "
         sql = sql + " values (" + IdPartido.ToString()
         sql = sql + "," + IdEquipo.ToString()
         sql = sql + "," + IdJugada.ToString()
         sql = sql + "," + Tiempo.ToString()
+        sql = sql + "," + IdRival.ToString()
         sql = sql + ")"
 
         SqlHelper.ExecuteNonQuery(cad, CommandType.Text, sql)

@@ -10,35 +10,37 @@
       <div class="card-body p-0">
         <div class="table-responsive">
           <asp:GridView ID="Grilla" runat="server" AutoGenerateColumns="False"
-              CssClass="table table-bordered table-hover table-striped mb-0 grilla-posiciones carga-gl-grid"
-              GridLines="None">
-            <columns>
+            CssClass="table table-bordered table-hover table-striped mb-0 grilla-posiciones carga-gl-grid"
+            GridLines="None">
+            <Columns>
               <asp:BoundField DataField="IdEquipo" HeaderText="IdEquipo" />
               <asp:BoundField DataField="Equipo" HeaderText="Equipo" />
               <asp:TemplateField>
-                <itemtemplate>
+                <ItemTemplate>
                   <asp:DropDownList ID="CmbJugada" runat="server" CssClass="form-select form-select-sm">
                   </asp:DropDownList>
-                </itemtemplate>
+                </ItemTemplate>
               </asp:TemplateField>
               <asp:TemplateField>
-                  <HeaderTemplate>
-                      Tiempo
-                  </HeaderTemplate>
-                <itemtemplate>
-                  <asp:DropDownList ID="CmbTiempo"  runat="server" Width="80px" CssClass="form-select form-select-sm">
+                <HeaderTemplate>
+                  Tiempo
+                </HeaderTemplate>
+                <ItemTemplate>
+                  <asp:DropDownList ID="CmbTiempo" runat="server" Width="80px" CssClass="form-select form-select-sm">
                   </asp:DropDownList>
-                </itemtemplate>
+                </ItemTemplate>
               </asp:TemplateField>
-            </columns>
+              <asp:BoundField DataField="IdRival" HeaderText="IdRival" />
+              <asp:BoundField DataField="Rival" HeaderText="Rival" />
+            </Columns>
           </asp:GridView>
         </div>
       </div>
     </div>
   </div>
   <div>
-      <asp:Button ID="btnGrabar" runat="server" Text="Grabar" OnClick="btnGrabar_Click" />
-      <asp:Label ID="lblMensaje" runat="server" Text=""></asp:Label>
+    <asp:Button ID="btnGrabar" runat="server" Text="Grabar" OnClick="btnGrabar_Click" />
+    <asp:Label ID="lblMensaje" runat="server" Text=""></asp:Label>
   </div>
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="FooterContent" runat="server">

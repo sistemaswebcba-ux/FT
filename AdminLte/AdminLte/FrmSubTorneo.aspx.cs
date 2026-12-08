@@ -131,6 +131,38 @@ namespace AdminLte
       }
     }
 
+    private static void OrdenarFixture(DataView vista)
+    {
+      DataTable tabla = vista.Table;
+      if (tabla == null)
+        return;
+
+      // Claves auxiliares: número de fecha y día del partido como fecha real,
+      // así ordena bien aunque las columnas vengan como texto.
+      if (!tabla.Columns.Contains("_ordenFechaNum"))
+        tabla.Columns.Add("_ordenFechaNum", typeof(int));
+      if (!tabla.Columns.Contains("_ordenFechaDia"))
+        tabla.Columns.Add("_ordenFechaDia", typeof(DateTime));
+
+      bool tieneFecha = tabla.Columns.Contains("fecha");
+      bool tieneDia = tabla.Columns.Contains("fechapartido");
+      foreach (DataRow fila in tabla.Rows)
+      {
+        int numero = int.MaxValue;
+        int parseado;
+        if (tieneFecha && int.TryParse(Convert.ToString(fila["fecha"]), out parseado))
+          numero = parseado;
+        fila["_ordenFechaNum"] = numero;
+
+        DateTime dia = DateTime.MaxValue;
+        if (tieneDia)
+          DateTime.TryParse(Convert.ToString(fila["fechapartido"]), out dia);
+        fila["_ordenFechaDia"] = dia;
+      }
+
+      vista.Sort = "_ordenFechaNum asc, _ordenFechaDia asc";
+    }
+
     protected void btnBuscar_Click(object sender, EventArgs e)
     {
       int IdTorneo = 0;
@@ -179,6 +211,7 @@ namespace AdminLte
 
       Fixture Fix = new Fixture();
       DataView dv2 = Fix.GetFixtureByMinitorneo(Vec, i, IdTorneo);
+      OrdenarFixture(dv2);
       Grilla3.DataSource = dv2;
       Grilla3.DataBind();
       string script = "document.addEventListener('DOMContentLoaded', function () { var tabEl = document.getElementById('tab-tabla'); if (tabEl && window.bootstrap) { bootstrap.Tab.getOrCreateInstance(tabEl).show(); } });";

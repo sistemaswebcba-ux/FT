@@ -14,8 +14,18 @@ namespace AdminLte
     {
       if (!IsPostBack)
       {
-        CargarTorneo();
+          CargarTorneo();
+          if (Session["IdTorneo"] !=null )
+          {
+             CargarSessiones();
+          }
       }
+    }
+    private void CargarSessiones()
+    {
+        txtFecha.Text = Session["Fecha"].ToString();
+        CmbTorneo.SelectedValue = Session["IdTorneo"].ToString();
+        CargarPartido();
     }
 
     private void CargarTorneo()
@@ -42,6 +52,8 @@ namespace AdminLte
       Fixture Fix = new Fixture();
       Fecha = Convert.ToInt32(txtFecha.Text);
       DataTable trdo = Fix.FixtureGetbyFecha(IdTorneo, Fecha);
+      Session["IdTorneo "] = IdTorneo;
+      Session["Fecha"] = Fecha; 
       Grilla.DataSource = trdo;
       Grilla.DataBind();
       int Jugo = 0;

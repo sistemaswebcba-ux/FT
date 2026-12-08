@@ -24,7 +24,9 @@ namespace AdminLte
     {
       DataTable tbGoles = new DataTable();
       tbGoles.Columns.Add("IdEquipo");
-      tbGoles.Columns.Add("Equipo");     
+      tbGoles.Columns.Add("Equipo");
+      tbGoles.Columns.Add("IdRival");
+      tbGoles.Columns.Add("Rival");
       string Local = "", Visitante = "";
       int gl = 0, gv = 0, i = 0,IdLocal = 0, IdVisitante = 0;
       Fixture fix = new Fixture();
@@ -45,6 +47,8 @@ namespace AdminLte
             DataRow fila = tbGoles.NewRow();
             fila[0] = IdLocal;
             fila[1] = Local;
+            fila[2] = IdVisitante;
+            fila[3] = Visitante;
             tbGoles.Rows.Add(fila);
           }
         }
@@ -56,6 +60,8 @@ namespace AdminLte
             DataRow fila = tbGoles.NewRow();
             fila[0] = IdVisitante;
             fila[1] = Visitante;
+            fila[2] = IdLocal;
+            fila[3] = Local;
             tbGoles.Rows.Add(fila);
           }
         }
@@ -87,7 +93,7 @@ namespace AdminLte
     {
       Goles objGoles = new Goles();
       int IdPartido = Convert.ToInt32(Request.QueryString["IdPartido"]);
-      int IdJugada = 0, Tiempo = 0, IdEquipo = 0;
+      int IdJugada = 0, Tiempo = 0, IdEquipo = 0, IdRival = 0;
       objGoles.BorrarGoles(IdPartido);
       int b = 0;
       foreach (GridViewRow row in Grilla.Rows)
@@ -98,7 +104,8 @@ namespace AdminLte
          IdJugada = Convert.ToInt32(CmbJugada.SelectedValue);
          Tiempo = Convert.ToInt32(CmbTiempo.SelectedValue);
          IdEquipo = Convert.ToInt16(row.Cells[0].Text);
-         objGoles.Insertar(IdPartido, IdEquipo, IdJugada, Tiempo);
+         IdRival = Convert.ToInt16(row.Cells[4].Text);
+         objGoles.Insertar(IdPartido, IdEquipo, IdJugada, Tiempo,IdRival);
       }
 
       if (b == 1)

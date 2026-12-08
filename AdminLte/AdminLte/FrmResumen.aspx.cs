@@ -15,7 +15,7 @@ namespace AdminLte
     {
         if (!IsPostBack)
         {
-        int IdTorneo = Convert.ToInt32(Request.QueryString["IdTorneo"]);
+           int IdTorneo = Convert.ToInt32(Request.QueryString["IdTorneo"]);
            CargarNombreTorneo(IdTorneo);
            CargarGrilla(IdTorneo);
            CargarGoles(IdTorneo);
@@ -75,23 +75,9 @@ namespace AdminLte
 
     private void CargarGrilla(int IdTorneo)
     {
-      int IdEquipo = 0;
       Tabla obj = new Tabla();
-
-      DataTable trdo = obj.GetResumenLocal(IdTorneo, IdEquipo);
-      CambiarTituloPor(trdo);
-      CentrarFrecuencia(GrillaLocal);
-      GrillaLocal.DataSource = OrdenarPorFrecuencia(trdo);
-      GrillaLocal.DataBind();
-      DataTable trdo2 = obj.GetResumenVisitante(IdTorneo, IdEquipo);
-      CambiarTituloPor(trdo2);
-      CentrarFrecuencia(GrillaVisitante);
-      GrillaVisitante.DataSource = OrdenarPorFrecuencia(trdo2);
-      GrillaVisitante.DataBind();
       Resumen objResumen = new Resumen();
-      DataTable tbLocal = objResumen.GetResumenxEquipoLocal(IdEquipo, IdTorneo);
-      DataTable tbVisitante = objResumen.GetResumenxEquipoVisitante(IdEquipo, IdTorneo);
-      DataView tbGeneral = obj.GetResumenGeneral(tbLocal, tbVisitante);
+      DataView tbGeneral = objResumen.GetResumenxTorneo(IdTorneo);
       CambiarTituloPor(tbGeneral.Table);
       CentrarFrecuencia(GrillaGeneral);
       tbGeneral.Sort = "FRECUENCIA desc";

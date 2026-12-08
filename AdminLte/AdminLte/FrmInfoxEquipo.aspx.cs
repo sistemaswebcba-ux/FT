@@ -230,7 +230,8 @@ namespace AdminLte
 
     private void CargarGoles(int IdTorneo, int IdEquipo)
     {
-      int Total = 0, Goles = 0, Por = 0;
+      int Total = 0, Goles = 0, PorEntero = 0;
+      Double Por = 0;
       Goles obj = new Goles();
       DataTable trdo = obj.GetResumenGolesxEquipo(IdEquipo, IdTorneo);
       if (trdo.Rows.Count >0)
@@ -248,9 +249,10 @@ namespace AdminLte
           DataRow r = tbGoles.NewRow();
           r[0] = trdo.Rows[i]["Jugada"].ToString();
           Goles = Convert.ToInt32(trdo.Rows[i]["Cantidad"].ToString());
-          Por = Goles * 100 / Total;
+          Por =(Double) Goles * 100 / Total;
+          PorEntero = (int)Math.Round(Por);
           r[1] = Goles;
-          r[2] = Por;
+          r[2] = PorEntero;
           tbGoles.Rows.Add(r);
         }
         GrillaGoles.DataSource = tbGoles;
@@ -318,7 +320,8 @@ document.addEventListener('DOMContentLoaded', function () {{
 
     private void CargarGraficoGoles (int IdTorneo, int IdEquipo)
     {
-      int Goles = 0, Total = 0, Por = 0;
+      int Goles = 0, Total = 0, PorEntero = 0;
+      Double Por = 0;
       Goles obj = new Goles();
       DataTable trdo = obj.GetResumenGolesTiempoxEquipo(IdEquipo, IdTorneo);
       DataTable tbTiempo = new DataTable();
@@ -334,9 +337,10 @@ document.addEventListener('DOMContentLoaded', function () {{
         DataRow r = tbTiempo.NewRow();
         r[0] = trdo.Rows[i]["Tiempo"].ToString();
         Goles = Convert.ToInt32(trdo.Rows[i]["Cantidad"].ToString());
-        Por = Goles * 100 / Total;
+        Por =(Double) Goles * 100 / Total;
+        PorEntero = (int)Math.Round(Por);
         r[1] = Goles;
-        r[2] = Por;
+        r[2] = PorEntero;
         tbTiempo.Rows.Add(r);
       }
       RegistrarGraficoTiempo(tbTiempo);
