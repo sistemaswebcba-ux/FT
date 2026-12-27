@@ -18,6 +18,7 @@ namespace AdminLte
       if (!IsPostBack)
       {
         Cargar(2, 3, 4, 5);
+        CargarFoto();
       }
     }
 
@@ -25,7 +26,7 @@ namespace AdminLte
     {
       TablaDLL.Tabla objTabla = new TablaDLL.Tabla();
       DataView tb = objTabla.TablaAnualx4(IdTroneo1, IdTorneo2, IdTorneo3, IdTorneto4);
-      
+
       Grilla.DataSource = tb;
       Grilla.DataBind();
     }
@@ -61,5 +62,37 @@ namespace AdminLte
         e.Row.Cells[1].Visible = false;
       }
     }
+
+    private void CargarFoto()
+    {
+      int IdEquipo = 0;
+      string Foto = "";
+      string Ruta = "";
+      foreach (GridViewRow Fila in Grilla.Rows)
+      {  
+        IdEquipo = Convert.ToInt32(Fila.Cells[1].Text);
+        Image ImgFoto = Fila.FindControl("ImgFoto") as Image;
+        Foto = GetFoto(IdEquipo);
+        Ruta = "~/Imagen/" + Foto;
+        ImgFoto.ImageUrl = Ruta;
+      }
+    }
+
+    private string GetFoto(int IdEquipo)
+    {
+      string ruta = "";
+      Equipo eq = new Equipo();
+      DataTable trdo = eq.EquipoGetbyId(IdEquipo);
+      if (trdo.Rows.Count > 0)
+      {
+        ruta = trdo.Rows[0]["Foto"].ToString();
+      }
+      return ruta;
+    }
+
   }
+
 }
+
+
+

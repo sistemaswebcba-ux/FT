@@ -18,6 +18,8 @@ namespace AdminLte
         int IdTorneo = Convert.ToInt32(Request.QueryString["IdTorneo"]);
         Fixture fix = new Fixture();
         int Fecha = fix.MaxFecha(IdTorneo);
+        if (Fecha == 0)
+          Fecha = 1;
         CargarFixture(IdTorneo, Fecha);
       }
     }
@@ -50,7 +52,7 @@ namespace AdminLte
 
     }
 
-    protected void btnSiguiente_Click(object sender, ImageClickEventArgs e)
+    protected void btnSiguiente_Click(object sender, EventArgs e)
     {
       int Fecha = Convert.ToInt32(lblFecha.Text);
       int IdTorneo = Convert.ToInt32(Request.QueryString["IdTorneo"]);
@@ -58,7 +60,7 @@ namespace AdminLte
       CargarFixture(IdTorneo, Fecha);
     }
 
-    protected void btnAtraz_Click(object sender, ImageClickEventArgs e)
+    protected void btnAtraz_Click(object sender, EventArgs e)
     {
       int Fecha = Convert.ToInt32(lblFecha.Text);
       int IdTorneo = Convert.ToInt32(Request.QueryString["IdTorneo"]);

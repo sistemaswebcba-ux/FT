@@ -1,25 +1,47 @@
 <%@ Page Title="" Language="C#" MasterPageFile="~/dist/forms/Master2.master" AutoEventWireup="true" CodeBehind="FrmPrueba.aspx.cs" Inherits="AdminLte.FrmPrueba" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="HeaderContent" runat="server">
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="MainContent" runat="server">
-    <div class="container-fluid mt-3">
-        <div class="card card-primary">
-            <div class="card-header">
-                <h3 class="card-title">Tabla de Posiciones</h3>
-            </div>
-            <div class="card-body p-0">
-                <div class="table-responsive">
-                    <asp:GridView ID="Grilla" runat="server" 
-                        CssClass="table table-bordered table-hover table-striped mb-0 grilla-posiciones"
-                        GridLines="None"
-                        OnRowDataBound="Grilla_RowDataBound">
-                    </asp:GridView>
-                </div>
-            </div>
+  <div class="container-fluid mt-3">
+    <div class="card card-primary">
+      <div class="card-header">
+        <h3 class="card-title">Tabla de Posiciones</h3>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <asp:GridView ID="Grilla" runat="server"
+            CssClass="table table-bordered table-hover table-striped mb-0 grilla-posiciones"
+            GridLines="None"
+            OnRowDataBound="Grilla_RowDataBound" AutoGenerateColumns="False">
+            <Columns>
+              <asp:BoundField DataField="POS" />
+              <asp:BoundField DataField="IDEQUIPO" />
+              <asp:TemplateField>
+                <ItemTemplate>
+                  <asp:Image ID="ImgFoto" runat="server" Width="32px" Height="32px" />
+                </ItemTemplate>
+              </asp:TemplateField>
+              <asp:BoundField DataField="EQUIPO" HeaderText="Equipo" >
+                <HeaderStyle HorizontalAlign="Left" />
+                <ItemStyle HorizontalAlign="Left" />
+                </asp:BoundField>
+              <asp:BoundField DataField="PTS" HeaderText="Pts" />
+              <asp:BoundField DataField="PJ" HeaderText="Pj" />
+              <asp:BoundField DataField="G" HeaderText="G" />
+              <asp:BoundField DataField="E" HeaderText="E" />
+              <asp:BoundField DataField="P" HeaderText="P" />
+              <asp:BoundField DataField="GF" HeaderText="GF" />
+              <asp:BoundField DataField="GC" HeaderText="GC" />
+              <asp:BoundField DataField="DIF" HeaderText="Dif" />
+            </Columns>
+          </asp:GridView>
         </div>
+      </div>
     </div>
+  </div>
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="FooterContent" runat="server">
 </asp:Content>

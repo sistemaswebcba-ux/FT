@@ -14,7 +14,8 @@ namespace AdminLte
     protected void Page_Load(object sender, EventArgs e)
     {
 
-      string Url = "FrmFixture.aspx?IdTorneo=2";
+      // string Url = "FrmFixture.aspx?IdTorneo=7";
+      string Url = "FrmPrueba.aspx";
       Response.Redirect(Url);
     //  Response.Redirect("FrmPartido.aspx");
     }

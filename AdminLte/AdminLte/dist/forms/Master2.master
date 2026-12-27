@@ -2,13 +2,25 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" data-bs-theme="dark">
 <head runat="server">
+ 
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVJMKQNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+</script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title><asp:Literal ID="PageTitle" runat="server" Text="AdminLte - Master2" /></title>
+    <title><asp:Literal ID="PageTitle" runat="server" Text="Futbol Argentino" /></title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="../css/adminlte.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
-    <link rel="stylesheet" href="../../Estilo/Estilo2.css?v=dark6" />
+    <link rel="stylesheet" href="../../Estilo/Estilo2.css?v=dark7" />
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
 </head>
@@ -30,14 +42,14 @@
                                     Primera Division
                                 </a> 
                                 <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="FrmTabla.aspx?Id=2&t=a">Tabla Anual</a></li>
-                                    <li><a class="dropdown-item" href="FrmTabla.aspx?Id=2&t=l">Tabla Locales</a></li>
-                                    <li><a class="dropdown-item" href="FrmTabla.aspx?Id=2&t=v">Tabla Visitantes</a></li>
-                                    <li><a class="dropdown-item" href="FrmFechas.aspx?Id=2">Entre Fechas</a></li>
-                                    <li><a class="dropdown-item" href="FrmSubTorneo.aspx?Id=2">Sub Torneo</a></li>
-                                    <li><a class="dropdown-item" href="FrmEquipos.aspx?Id=2&Temp=2026">Equipos</a></li>
-                                    <li><a class="dropdown-item" href="FrmFixture.aspx?IdTorneo=2">Fixture</a></li>
-                                   <li><a class="dropdown-item" href="FrmResumen.aspx?IdTorneo=2">Resumen</a></li>
+                                    <li><a class="dropdown-item" href="FrmTabla.aspx?Id=7&t=a">Tabla Anual</a></li>
+                                    <li><a class="dropdown-item" href="FrmTabla.aspx?Id=7&t=l">Tabla Locales</a></li>
+                                    <li><a class="dropdown-item" href="FrmTabla.aspx?Id=7&t=v">Tabla Visitantes</a></li>
+                                    <li><a class="dropdown-item" href="FrmFechas.aspx?Id=7">Entre Fechas</a></li>
+                                    <li><a class="dropdown-item" href="FrmSubTorneo.aspx?Id=7">Sub Torneo</a></li>
+                                    <li><a class="dropdown-item" href="FrmEquipos.aspx?Id=7&Temp=2027">Equipos</a></li>
+                                    <li><a class="dropdown-item" href="FrmFixture.aspx?IdTorneo=7">Fixture</a></li>
+                                   <li><a class="dropdown-item" href="FrmResumen.aspx?IdTorneo=7">Resumen</a></li>
                                 </ul>
                             </li>
                             <li class="nav-item dropdown">
@@ -45,10 +57,11 @@
                                     B Nacional Zona A
                                 </a>
                                 <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="FrmTabla.aspx?Id=6&t=a">Tabla Anual</a></li>
-                                    <li><a class="dropdown-item" href="FrmTabla.aspx?Id=2&t=l">Local</a></li>
-                                    <li><a class="dropdown-item" href="FrmTabla.aspx?Id=2&t=v">Visitante</a></li>
-                                    <li><a class="dropdown-item" href="FrmEquipos.aspx?Id=6&Temp=2026">Equipos</a></li>
+                                    <li><a class="dropdown-item" href="FrmTabla.aspx?Id=8&t=a">Tabla Anual</a></li>
+                                    <li><a class="dropdown-item" href="FrmTabla.aspx?Id=8&t=l">Local</a></li>
+                                    <li><a class="dropdown-item" href="FrmTabla.aspx?Id=8&t=v">Visitante</a></li>
+                                    <li><a class="dropdown-item" href="FrmEquipos.aspx?Id=8&Temp=2027">Equipos</a></li>
+                                    <li><a class="dropdown-item" href="FrmFixture.aspx?IdTorneo=8">Fixture</a></li>
                                 </ul>
                             </li>
                             <li class="nav-item dropdown">
@@ -56,9 +69,11 @@
                                     B Nacional Zona B
                                 </a>
                                 <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="#">Tabla Anual</a></li>
-                                    <li><a class="dropdown-item" href="#">Local</a></li>
-                                    <li><a class="dropdown-item" href="#">Visitante</a></li>
+                                    <li><a class="dropdown-item" href="FrmTabla.aspx?Id=9&t=a">Tabla Anual</a></li>
+                                    <li><a class="dropdown-item" href="FrmTabla.aspx?Id=9&t=lFrmTabla.aspx?Id=8&t=l">Local</a></li>
+                                    <li><a class="dropdown-item" href="FrmTabla.aspx?Id=9&t=v">Visitante</a></li>
+                                  <li><a class="dropdown-item" href="FrmEquipos.aspx?Id=9&Temp=2027">Equipos</a></li>
+                                    <li><a class="dropdown-item" href="FrmFixture.aspx?IdTorneo=9">Fixture</a></li>
                                 </ul>
                             </li>
                         </ul>

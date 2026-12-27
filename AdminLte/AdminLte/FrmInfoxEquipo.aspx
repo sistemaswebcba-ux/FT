@@ -93,7 +93,7 @@
             <div class="table-responsive">
               <asp:GridView ID="GrillaPartidos" runat="server" CssClass="table table-bordered table-hover table-striped mb-0 grilla-posiciones" AutoGenerateColumns="False">
                 <Columns>
-                  <asp:BoundField DataField="fecha" HeaderText="Fecha" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center" />
+                  <asp:BoundField DataField="fecha" HeaderText="" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center" />
                   <asp:BoundField DataField="Local" HeaderText="Local" ItemStyle-HorizontalAlign="Left" HeaderStyle-HorizontalAlign="Left" />
                   <asp:BoundField DataField="gl" HeaderText="gl" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center" />
                   <asp:BoundField DataField="gv" HeaderText="gv" />

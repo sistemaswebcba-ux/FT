@@ -283,6 +283,14 @@ body.master2-dark .master2-footer {
     white-space: nowrap;
 }
 
+/* Columna Equipo (.col-equipo, FrmPrueba): encabezado y celdas alineados a la izquierda */
+.grilla-posiciones thead th.col-equipo,
+.grilla-posiciones tr:first-child th.col-equipo,
+.grilla-posiciones tbody td.col-equipo,
+body.master2-dark .grilla-posiciones .col-equipo {
+    text-align: left !important;
+}
+
 /* Filas alternadas */
 .grilla-posiciones tbody tr:nth-child(even) td {
     background-color: #f8f9fa !important;
