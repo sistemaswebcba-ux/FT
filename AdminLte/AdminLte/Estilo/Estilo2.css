@@ -274,7 +274,7 @@ body.master2-dark .master2-footer {
     background-color: #eaf3ec !important;
 }
 
-.grilla-posiciones tbody td:nth-child(2) {
+.grilla-posiciones tbody td:nth-child(2):not(.col-foto) {
     text-align: left;
     font-weight: 600;
     max-width: 110px;
@@ -289,6 +289,24 @@ body.master2-dark .master2-footer {
 .grilla-posiciones tbody td.col-equipo,
 body.master2-dark .grilla-posiciones .col-equipo {
     text-align: left !important;
+}
+
+.grilla-posiciones tbody td.col-equipo {
+    font-weight: 600;
+}
+
+/* Columna Foto (.col-foto, FrmPrueba): estrecha, centrada y sin recortar la imagen */
+.grilla-posiciones tr:first-child th.col-foto,
+.grilla-posiciones tbody td.col-foto {
+    width: 1%;
+    padding-left: 0.35rem !important;
+    padding-right: 0.35rem !important;
+    text-align: center !important;
+    font-weight: 400;
+    white-space: nowrap;
+    max-width: none !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
 }
 
 /* Filas alternadas */
@@ -442,19 +460,47 @@ body.master2-dark .grilla-posiciones tbody td:last-child {
         table-layout: auto;
     }
     .grilla-posiciones thead th,
+    .grilla-posiciones tr:first-child th,
     .grilla-posiciones tbody td {
-        padding: 0.3rem 0.25rem !important;
+        padding: 0.3rem 0.2rem !important;
         font-size: 0.72rem;
         white-space: nowrap;
     }
-    .grilla-posiciones tbody td:nth-child(2) {
+    .grilla-posiciones tbody td:nth-child(2):not(.col-foto) {
         max-width: 120px;
         font-size: 0.72rem;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
-    .grilla-posiciones thead th { font-size: 0.62rem; }
+    .grilla-posiciones thead th,
+    .grilla-posiciones tr:first-child th { font-size: 0.6rem; letter-spacing: 0; }
+    /* FrmPrueba y FrmTabla: grilla con escudos mas grandes / texto un poco mas legible;
+       se permite scroll horizontal si no entran las ultimas columnas */
+    .prueba-grid tr:first-child th,
+    .tabla-grid tr:first-child th {
+        font-size: 0.66rem;
+        letter-spacing: 0.2px;
+    }
+    .prueba-grid tbody td,
+    .tabla-grid tbody td {
+        padding: 0.3rem 0.22rem !important;
+        font-size: 0.78rem;
+    }
+    .prueba-grid tbody td.col-equipo,
+    .tabla-grid tbody td:nth-child(2):not(.col-foto) {
+        max-width: 120px;
+        font-size: 0.78rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    /* FrmPrueba: columna del escudo (24px) compacta pero con aire a los costados */
+    .prueba-grid tr:first-child th.col-foto,
+    .prueba-grid tbody td.col-foto {
+        padding-left: 0.15rem !important;
+        padding-right: 0.15rem !important;
+    }
     .card.card-primary .card-title { font-size: 0.9rem; }
 }
 

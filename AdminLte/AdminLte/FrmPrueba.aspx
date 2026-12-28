@@ -13,15 +13,15 @@
       <div class="card-body p-0">
         <div class="table-responsive">
           <asp:GridView ID="Grilla" runat="server"
-            CssClass="table table-bordered table-hover table-striped mb-0 grilla-posiciones"
+            CssClass="table table-bordered table-hover table-striped mb-0 grilla-posiciones prueba-grid"
             GridLines="None"
             OnRowDataBound="Grilla_RowDataBound" AutoGenerateColumns="False">
             <Columns>
-              <asp:BoundField DataField="POS" />
+              <asp:BoundField DataField="POS" HeaderText="Pos" />
               <asp:BoundField DataField="IDEQUIPO" />
-              <asp:TemplateField>
+              <asp:TemplateField HeaderStyle-CssClass="col-foto" ItemStyle-CssClass="col-foto">
                 <ItemTemplate>
-                  <asp:Image ID="ImgFoto" runat="server" Width="32px" Height="32px" />
+                  <asp:Image ID="ImgFoto" runat="server" Width="24px" Height="24px" />
                 </ItemTemplate>
               </asp:TemplateField>
               <asp:BoundField DataField="EQUIPO" HeaderText="Equipo" >
