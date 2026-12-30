@@ -15,7 +15,28 @@
                 <asp:GridView ID="Grilla" runat="server" 
                     CssClass="table table-bordered table-hover table-striped mb-0 grilla-posiciones"
                     GridLines="None"
-                    OnRowDataBound="Grilla_RowDataBound">
+                    OnRowDataBound="Grilla_RowDataBound" AutoGenerateColumns="False">
+                    <Columns>
+                         <asp:BoundField DataField="POS" HeaderText="Pos" />
+  <asp:BoundField DataField="IDEQUIPO" />
+  <asp:TemplateField HeaderStyle-CssClass="col-foto" ItemStyle-CssClass="col-foto">
+    <ItemTemplate>
+      <asp:Image ID="ImgFoto" runat="server" Width="24px" Height="24px" />
+    </ItemTemplate>
+  </asp:TemplateField>
+  <asp:BoundField DataField="EQUIPO" HeaderText="Equipo">
+    <HeaderStyle HorizontalAlign="Left" />
+    <ItemStyle HorizontalAlign="Left" />
+  </asp:BoundField>
+  <asp:BoundField DataField="PTS" HeaderText="Pts" />
+  <asp:BoundField DataField="PJ" HeaderText="Pj" />
+  <asp:BoundField DataField="G" HeaderText="G" />
+  <asp:BoundField DataField="E" HeaderText="E" />
+  <asp:BoundField DataField="P" HeaderText="P" />
+  <asp:BoundField DataField="GF" HeaderText="GF" />
+  <asp:BoundField DataField="GC" HeaderText="GC" />
+  <asp:BoundField DataField="DIF" HeaderText="Dif" />
+                    </Columns>
                 </asp:GridView>
             </div>
         </div>

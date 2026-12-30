@@ -10,7 +10,7 @@ Public Class Fixture
     End Sub
 
     Public Function FixtureGetbyFecha(ByVal idtorneo As Integer, ByVal fecha As Integer) As DataTable
-        sql = "select f.*,l.idequipo as idlocal,l.equipo as local,l.foto as fotol,v.idequipo as idvisitante,v.equipo as visitante,v.foto as fotov ,"
+        sql = "select f.*,l.idequipo as idlocal,l.equipo as local,l.foto as fotol,v.idequipo as idvisitante,v.equipo as visitante,v.foto as fotov ,isnull(CAST(f.gl AS VARCHAR) + ' - ' + CAST(f.gv AS VARCHAR),'-') AS Resultado,"
         sql = sql + " (select count (g.IdGol) from Goles g  "
         sql = sql + " where g.IdPartido = f.IdPartido ) as GolesRegistrados "
         sql = sql + " from fixture f,equipo l,equipo v"

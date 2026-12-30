@@ -48,10 +48,15 @@ namespace AdminLte
 
     protected void Grilla2_RowDataBound(object sender, GridViewRowEventArgs e)
     {
+      // Columnas declaradas en Grilla2: 0 = POS, 1 = IDEQUIPO, 2 = foto, 3 = Equipo, ...
+      const int ColPos = 0;
+      const int ColIdEquipo = 1;
+
       if (e.Row.RowType == DataControlRowType.Header)
       {
-        if (e.Row.Cells.Count > 0)
-          e.Row.Cells[0].Visible = false;
+        // Ocultar la columna IDEQUIPO en el encabezado; la columna Pos queda visible.
+        if (e.Row.Cells.Count > ColIdEquipo)
+          e.Row.Cells[ColIdEquipo].Visible = false;
 
         for (int i = 0; i < e.Row.Cells.Count; i++)
         {
@@ -66,8 +71,14 @@ namespace AdminLte
       }
       else if (e.Row.RowType == DataControlRowType.DataRow)
       {
-        if (e.Row.Cells.Count > 0)
-          e.Row.Cells[0].Visible = false;
+        // Ocultar el dato de IDEQUIPO. La celda sigue existiendo en el servidor
+        // (CargarFoto lee Fila.Cells[1].Text); solo deja de renderizarse.
+        if (e.Row.Cells.Count > ColIdEquipo)
+          e.Row.Cells[ColIdEquipo].Visible = false;
+
+        // Numerar la columna Pos en el orden mostrado: 1, 2, 3 ... hasta la ultima fila.
+        if (e.Row.Cells.Count > ColPos)
+          e.Row.Cells[ColPos].Text = (e.Row.RowIndex + 1).ToString();
 
         if (_grilla2EquipoColIndex >= 0 && _grilla2EquipoColIndex < e.Row.Cells.Count)
         {
@@ -207,6 +218,7 @@ namespace AdminLte
         _grilla2EquipoColIndex = -1;
         Grilla2.DataSource = tb;
         Grilla2.DataBind();
+        CargarFoto();
       }
 
       Fixture Fix = new Fixture();
@@ -216,6 +228,33 @@ namespace AdminLte
       Grilla3.DataBind();
       string script = "document.addEventListener('DOMContentLoaded', function () { var tabEl = document.getElementById('tab-tabla'); if (tabEl && window.bootstrap) { bootstrap.Tab.getOrCreateInstance(tabEl).show(); } });";
       ClientScript.RegisterStartupScript(GetType(), "MostrarTabTabla", script, true);
+    }
+
+    private void CargarFoto()
+    {  
+      int IdEquipo = 0;
+      string Foto = "";
+      string Ruta = "";
+      foreach (GridViewRow Fila in Grilla2.Rows)
+      {
+        IdEquipo = Convert.ToInt32(Fila.Cells[1].Text);
+        Image ImgFoto = Fila.FindControl("ImgFoto") as Image;
+        Foto = GetFoto(IdEquipo);
+        Ruta = "~/Imagen/" + Foto;
+        ImgFoto.ImageUrl = Ruta;
+      }
+    }
+
+    private string GetFoto(int IdEquipo)
+    {
+      string ruta = "";
+      Equipo eq = new Equipo();
+      DataTable trdo = eq.EquipoGetbyId(IdEquipo);
+      if (trdo.Rows.Count > 0)
+      {
+        ruta = trdo.Rows[0]["Foto"].ToString();
+      }
+      return ruta;
     }
 
 

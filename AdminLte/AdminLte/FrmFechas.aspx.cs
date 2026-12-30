@@ -11,6 +11,8 @@ namespace AdminLte
 {
   public partial class FrmFechas : System.Web.UI.Page
   {
+    private int _colEquipo = -1;
+
     protected void Page_Load(object sender, EventArgs e)
     {
       if (!IsPostBack)
@@ -67,38 +69,31 @@ namespace AdminLte
     {
       if (e.Row.RowType == DataControlRowType.Header)
       {
+        string[] destacadas = { "POS", "EQUIPO", "PTS", "PJ" };
         for (int i = 0; i < e.Row.Cells.Count; i++)
         {
-          string headerText = e.Row.Cells[i].Text.ToLower();
-          if (headerText.Contains("equipo"))
+          TableCell cell = e.Row.Cells[i];
+          string texto = (cell.Text ?? string.Empty).Trim().ToUpperInvariant();
+          if (Array.IndexOf(destacadas, texto) >= 0)
           {
-            e.Row.Cells[i].HorizontalAlign = HorizontalAlign.Left;
-            e.Row.Cells[i].Style["text-align"] = "left";
+            cell.CssClass = (cell.CssClass + " col-destacada").Trim();
           }
-          if (headerText == "idequipo")
+          if (texto == "EQUIPO")
           {
-            e.Row.Cells[i].Visible = false;
+            _colEquipo = i;
+            cell.CssClass = (cell.CssClass + " col-equipo").Trim();
           }
         }
       }
-      else if (e.Row.RowType == DataControlRowType.DataRow)
+
+      if (e.Row.RowType == DataControlRowType.DataRow && _colEquipo >= 0 && _colEquipo < e.Row.Cells.Count)
       {
-        for (int i = 0; i < e.Row.Cells.Count; i++)
-        {
-          if (Grilla.HeaderRow != null && Grilla.HeaderRow.Cells.Count > i)
-          {
-            string headerText = Grilla.HeaderRow.Cells[i].Text.ToLower();
-            if (headerText.Contains("equipo"))
-            {
-              e.Row.Cells[i].HorizontalAlign = HorizontalAlign.Left;
-              e.Row.Cells[i].Style["text-align"] = "left";
-            }
-            if (headerText == "idequipo")
-            {
-              e.Row.Cells[i].Visible = false;
-            }
-          }
-        }
+        e.Row.Cells[_colEquipo].CssClass = (e.Row.Cells[_colEquipo].CssClass + " col-equipo").Trim();
+      }
+
+      if (e.Row.RowType == DataControlRowType.DataRow || e.Row.RowType == DataControlRowType.Header)
+      {
+        e.Row.Cells[1].Visible = false;
       }
     }
 
@@ -115,6 +110,7 @@ namespace AdminLte
         Grilla.DataSource = dt;
         Grilla.DataBind();
         CargarNombreTorneoConFechas(Id, fechaDesde, fechaHasta);
+        CargarFoto();
           // Valores seleccionados: fechaDesde y fechaHasta
       }
     }
@@ -132,6 +128,33 @@ namespace AdminLte
         NombreTorneo = Nombre + " " + Categoria;
       }
       lblTorneo.Text = NombreTorneo + " " + Poiciones;
+    }
+
+    private void CargarFoto()
+    {
+      int IdEquipo = 0;
+      string Foto = "";
+      string Ruta = "";
+      foreach (GridViewRow Fila in Grilla.Rows)
+      {
+        IdEquipo = Convert.ToInt32(Fila.Cells[1].Text);
+        Image ImgFoto = Fila.FindControl("ImgFoto") as Image;
+        Foto = GetFoto(IdEquipo);
+        Ruta = "~/Imagen/" + Foto;
+        ImgFoto.ImageUrl = Ruta;
+      }
+    }
+
+    private string GetFoto(int IdEquipo)
+    {
+      string ruta = "";
+      Equipo eq = new Equipo();
+      DataTable trdo = eq.EquipoGetbyId(IdEquipo);
+      if (trdo.Rows.Count > 0)
+      {
+        ruta = trdo.Rows[0]["Foto"].ToString();
+      }
+      return ruta;
     }
   }
 }

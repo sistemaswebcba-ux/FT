@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -28,6 +29,33 @@ namespace AdminLte
     protected void Grilla_RowDataBound(object sender, GridViewRowEventArgs e)
     {
 
+    }
+
+    private void CargarFoto()
+    {
+      int IdEquipo = 0;
+      string Foto = "";
+      string Ruta = "";
+      foreach (GridViewRow Fila in Grilla.Rows)
+      {
+        IdEquipo = Convert.ToInt32(Fila.Cells[1].Text);
+        Image ImgFoto = Fila.FindControl("ImgFoto") as Image;
+        Foto = GetFoto(IdEquipo);
+        Ruta = "~/Imagen/" + Foto;
+        ImgFoto.ImageUrl = Ruta;
+      }
+    }
+
+    private string GetFoto(int IdEquipo)
+    {
+      string ruta = "";
+      Equipo eq = new Equipo();
+      DataTable trdo = eq.EquipoGetbyId(IdEquipo);
+      if (trdo.Rows.Count > 0)
+      {
+        ruta = trdo.Rows[0]["Foto"].ToString();
+      }
+      return ruta;
     }
   }
 }

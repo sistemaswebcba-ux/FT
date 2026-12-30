@@ -21,6 +21,7 @@ namespace AdminLte
         if (Fecha == 0)
           Fecha = 1;
         CargarFixture(IdTorneo, Fecha);
+        CargarFoto();
       }
     }
 
@@ -58,6 +59,7 @@ namespace AdminLte
       int IdTorneo = Convert.ToInt32(Request.QueryString["IdTorneo"]);
       Fecha = Fecha - 1;
       CargarFixture(IdTorneo, Fecha);
+      CargarFoto();
     }
 
     protected void btnAtraz_Click(object sender, EventArgs e)
@@ -66,7 +68,35 @@ namespace AdminLte
       int IdTorneo = Convert.ToInt32(Request.QueryString["IdTorneo"]);
       Fecha = Fecha + 1;
       CargarFixture(IdTorneo, Fecha);
+      CargarFoto();
 
+    }
+
+    protected void Grilla_RowDataBound(object sender, GridViewRowEventArgs e)
+    {
+      if (e.Row.RowType == DataControlRowType.Header || e.Row.RowType == DataControlRowType.DataRow)
+      {
+        e.Row.Cells[0].Visible = false;
+        e.Row.Cells[1].Visible = false;
+      }
+    }
+
+    private void CargarFoto()
+    {      
+      string FotoLocal = "";
+      string FotoVisitante = "";
+      string Ruta = "";
+      foreach (GridViewRow Fila in Grilla.Rows)
+      {  //ImgFotoVisitante
+        FotoLocal = Fila.Cells[0].Text;
+        FotoVisitante = Fila.Cells[1].Text;
+        Image ImgFotoLocal = Fila.FindControl("ImgFotoLocal") as Image;
+        Image ImgFotoVisitante = Fila.FindControl("ImgFotoVisitante") as Image;       
+        Ruta = "~/Imagen/" + FotoLocal;
+        ImgFotoLocal.ImageUrl = Ruta;
+        Ruta = "~/Imagen/" + FotoVisitante;
+        ImgFotoVisitante.ImageUrl = Ruta;
+      }
     }
   }
 }

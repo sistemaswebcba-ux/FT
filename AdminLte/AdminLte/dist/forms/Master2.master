@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="../css/adminlte.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
-    <link rel="stylesheet" href="../../Estilo/Estilo2.css?v=dark10" />
+    <link rel="stylesheet" href="../../Estilo/Estilo2.css?v=dark14" />
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
 </head>
@@ -50,6 +50,7 @@
                                     <li><a class="dropdown-item" href="FrmEquipos.aspx?Id=7&Temp=2027">Equipos</a></li>
                                     <li><a class="dropdown-item" href="FrmFixture.aspx?IdTorneo=7">Fixture</a></li>
                                    <li><a class="dropdown-item" href="FrmResumen.aspx?IdTorneo=7">Resumen</a></li>
+                                   <li><a class="dropdown-item" href="FrmPromedio.aspx?IdTorneo=7">Promedios</a></li>
                                 </ul>
                             </li>
                             <li class="nav-item dropdown">

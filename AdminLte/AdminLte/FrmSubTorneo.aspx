@@ -5,7 +5,7 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="HeaderContent" runat="server">
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="MainContent" runat="server">
-  <div class="container-fluid">
+    <div class="container-fluid">
     <div class="card">
       <div class="card-header">
         <ul class="nav nav-tabs card-header-tabs" id="subTorneoTabs" role="tablist">
@@ -18,7 +18,7 @@
             <button class="nav-link" id="tab-tabla" data-bs-toggle="tab" data-bs-target="#content-tabla" type="button" role="tab" aria-controls="content-tabla" aria-selected="false">Tabla</button>
           </li>
           <li class="nav-item" role="presentation">
-            <button class="nav-link" id="tab-resultados" data-bs-toggle="tab" data-bs-target="#content-resultados" type="button" role="tab" aria-controls="content-resultados" aria-selected="false">ReResultados</button>
+            <button class="nav-link" id="tab-resultados" data-bs-toggle="tab" data-bs-target="#content-resultados" type="button" role="tab" aria-controls="content-resultados" aria-selected="false">Resultados</button>
           </li>
         </ul>
       </div>
@@ -57,7 +57,28 @@
               <asp:GridView ID="Grilla2" runat="server"
                 CssClass="table table-bordered table-hover table-striped mb-0 grilla-posiciones"
                 GridLines="None"
-                OnRowDataBound="Grilla2_RowDataBound">
+                OnRowDataBound="Grilla2_RowDataBound" AutoGenerateColumns="False">
+                <Columns>
+                  <asp:BoundField DataField="POS" HeaderText="Pos" />
+                  <asp:BoundField DataField="IDEQUIPO" />
+                  <asp:TemplateField HeaderStyle-CssClass="col-foto" ItemStyle-CssClass="col-foto">
+                    <ItemTemplate>
+                      <asp:Image ID="ImgFoto" runat="server" Width="24px" Height="24px" />
+                    </ItemTemplate>
+                  </asp:TemplateField>
+                  <asp:BoundField DataField="EQUIPO" HeaderText="Equipo">
+                    <HeaderStyle HorizontalAlign="Left" />
+                    <ItemStyle HorizontalAlign="Left" />
+                  </asp:BoundField>
+                  <asp:BoundField DataField="PTS" HeaderText="Pts" />
+                  <asp:BoundField DataField="PJ" HeaderText="Pj" />
+                  <asp:BoundField DataField="G" HeaderText="G" />
+                  <asp:BoundField DataField="E" HeaderText="E" />
+                  <asp:BoundField DataField="P" HeaderText="P" />
+                  <asp:BoundField DataField="GF" HeaderText="GF" />
+                  <asp:BoundField DataField="GC" HeaderText="GC" />
+                  <asp:BoundField DataField="DIF" HeaderText="Dif" />
+                </Columns>
               </asp:GridView>
             </div>
           </div>
@@ -65,7 +86,7 @@
             <p class="mb-0">
               Contenido de Resultados.
               
-              <div class="table-responsive">
+              <Div class="table-responsive">
                 <asp:GridView ID="Grilla3" runat="server"
                   CssClass="table table-bordered table-hover table-striped mb-0 grilla-posiciones"
                   GridLines="None"
@@ -97,11 +118,11 @@
                     </asp:BoundField>
                   </Columns>
                 </asp:GridView>
-              </div>
-            </p>
           </div>
+          </p>
         </div>
       </div>
+    </div>
     </div>
   </div>
 </asp:Content>

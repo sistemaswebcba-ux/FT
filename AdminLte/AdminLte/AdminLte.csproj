@@ -214,6 +214,7 @@
     <Content Include="FrmInfoxEquipo.aspx" />
     <Content Include="FrmLocalVisitante.aspx" />
     <Content Include="FrmPartido.aspx" />
+    <Content Include="FrmPromedio.aspx" />
     <Content Include="FrmPrueba.aspx" />
     <Content Include="FrmResumen.aspx" />
     <Content Include="FrmSubTorneo.aspx" />
@@ -592,6 +593,13 @@
     </Compile>
     <Compile Include="FrmPartido.aspx.designer.cs">
       <DependentUpon>FrmPartido.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FrmPromedio.aspx.cs">
+      <DependentUpon>FrmPromedio.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FrmPromedio.aspx.designer.cs">
+      <DependentUpon>FrmPromedio.aspx</DependentUpon>
     </Compile>
     <Compile Include="FrmPrueba.aspx.cs">
       <DependentUpon>FrmPrueba.aspx</DependentUpon>
